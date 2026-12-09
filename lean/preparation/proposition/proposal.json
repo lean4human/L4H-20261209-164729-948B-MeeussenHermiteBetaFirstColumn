@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For natural numbers $r,m$, let $A_m(r)=a_{m+r+1,r}$ count finite coordinatewise lower ideals in $\\mathbb{N}^r$ with the origin, all $r$ labelled unit vectors, and exactly $m$ additional nodes. Axis labels are retained.",
+      "id": "count",
+      "lean_fragment": "noncomputable def MeeussenHermiteColumn.idealCount (r m : ℕ) : ℕ :=\n  Nat.card {D : Finset (Multiset (Fin r)) //\n    D.card = m ∧\n      ∀ x ∈ D, 2 ≤ x.card ∧ ∀ y ≤ x, 2 ≤ y.card → y ∈ D}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In equation (3.1), the normalized row is the rational polynomial $g_m$ of degree at most $2m$ whose values at all natural $r$ satisfy\n$$\ng_m(r)=2^m m!\\,A_m(r)=\\sum_{z=0}^{2m}\\alpha_{m,z}\\,r^{2m-z}\n$$",
+      "id": "rows",
+      "lean_fragment": "  ∃ rows : ℕ → Polynomial ℚ,\n    (∀ m r : ℕ, (rows m).eval (r : ℚ) =\n      2 ^ m * (m.factorial : ℚ) * (MeeussenHermiteColumn.idealCount r m : ℚ)) ∧\n    (∀ m : ℕ, (rows m).natDegree ≤ 2 * m) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $\\alpha_{m,z}=0$ for $z>2m$.",
+      "id": "alpha",
+      "lean_fragment": "noncomputable def MeeussenHermiteColumn.alpha\n    (rows : ℕ → Polynomial ℚ) (m z : ℕ) : ℚ :=\n  if z ≤ 2 * m then (rows m).coeff (2 * m - z) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equation (3.4) at column $0$ gives\n$$\n\\beta_{n,0}=\\sum_{m=0}^{n}(-1)^{m+n}\\binom{n}{m}\\alpha_{m,n}\n$$",
+      "id": "beta",
+      "lean_fragment": "noncomputable def MeeussenHermiteColumn.beta (rows : ℕ → Polynomial ℚ) (n : ℕ) : ℚ :=\n  ∑ m ∈ Finset.range (n + 1),\n    (-1 : ℚ) ^ (m + n) * (n.choose m : ℚ) * MeeussenHermiteColumn.alpha rows m n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Hermite convention is\n$$\nH_n(x)=\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\frac{(-1)^k n!}{k!(n-2k)!}(2x)^{n-2k}\n$$",
+      "id": "hermite",
+      "lean_fragment": "noncomputable def MeeussenHermiteColumn.hermite (n : ℕ) : Polynomial ℚ :=\n  ∑ k ∈ Finset.range (n / 2 + 1), Polynomial.monomial (n - 2 * k)\n    ((-1 : ℚ) ^ k * n.factorial * 2 ^ (n - 2 * k) /\n      (k.factorial * (n - 2 * k).factorial))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove Meeussen's conjecture that for every natural number $n$, including $0$, the first column of the beta triangle satisfies\n$$\n\\beta_{n,0}=H_n\\!\\left(\\frac{1}{2}\\right)\n$$\nHere $H_n$ is the physicists' Hermite polynomial.",
+      "id": "identity",
+      "lean_fragment": "    ∀ n : ℕ, MeeussenHermiteColumn.beta rows n =\n      (MeeussenHermiteColumn.hermite n).eval (1 / 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e87efcb245e36e5fb6e51e3810dbdf71f4e7cc02",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses all natural indices of the first-column identity over the rationals using the normalized count polynomials and their coefficients.",
+      "credit": "Govindarajan’s 20 March 2012 preprint attributes Conjecture 3.3 to Wouter Meeussen. TrureTuring’s fixed result supplies subsequent formal evidence for the all-index identity.",
+      "motivation": "The first column of the inverse binomial transform links counts of labelled Ferrers diagrams to evaluations of the classical Hermite polynomials.",
+      "statement": "Prove Meeussen's conjecture that for every natural number $n$, including $0$, the first column of the beta triangle satisfies\n$$\n\\beta_{n,0}=H_n\\!\\left(\\frac{1}{2}\\right)\n$$\nHere $H_n$ is the physicists' Hermite polynomial.",
+      "title": "Meeussen's Conjecture 3.3 on Hermite values in the first beta column"
+    },
+    "zh": {
+      "contribution": "冻结目标用带标号的格点下闭集计数确定有理系数行多项式，并陈述涵盖零在内的所有自然数指标的首列恒等式。",
+      "credit": "Suresh Govindarajan 于 2012 年 3 月 20 日发表的预印本将猜想 3.3 归于 Wouter Meeussen。TrureTuring 的固定声明给出后续的全指标形式化解答证据。",
+      "motivation": "把带标号的 Ferrers 图计数写成行多项式后，首列恒等式把不同计数行的逆二项变换与经典 Hermite 多项式的取值联系起来。",
+      "statement": "证明 Meeussen 的猜想。对每个自然数 $n$，包括 $0$，贝塔三角形的第一列满足\n$$\n\\beta_{n,0}=H_n\\!\\left(\\frac{1}{2}\\right)\n$$\n这里 $H_n$ 是物理学家规范下的 Hermite 多项式。",
+      "title": "Meeussen 猜想 3.3：贝塔三角形第一列的 Hermite 值"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-164729-948B-MeeussenHermiteBetaFirstColumn",
+  "review_scope": {
+    "boundary_cases": "Zero extra nodes give the standard diagram and the constant row one. Zero axes admit no positive number of extras. The zero beta index gives one, and the alpha definition extends each row beyond index 2m.",
+    "correspondence": {
+      "conclusion": "For every natural n, the rational first-column beta coefficient equals the corresponding physicists’ Hermite polynomial at the rational number one half.",
+      "correspondence": "Adding the fixed nodes recovers the coordinatewise lower ideal counted in the paper. Infinite natural evaluation points determine the row uniquely. Equations (3.1) and (3.4) then give the matching coefficients.",
+      "definitions": "The Lean count removes the fixed origin and labelled unit vectors. The polynomial witness, coefficient reversal, inverse sum and finite Hermite convention match the frozen definitions.",
+      "hypotheses": "Proposition 2.6 and equations (2.9) and (2.11) determine the count and its normalized rows. The target includes their evaluations at all natural axis counts and the row degree bound.",
+      "reviewer": "site-review-5Yx0TknlXeJhcZg72Hjpyv-qLbQNv12eeA3qxkYTH7Q",
+      "scope": "This source review covers Conjecture 3.3 at all natural indices. Govindarajan’s separate alpha integrality conjecture and full beta decomposition are recorded at their own source locations.",
+      "source_statement": "The frozen README states Meeussen’s Conjecture 3.3 from §3.1 of arXiv:1203.4419v1, printed page 17, for the full first beta column."
+    },
+    "dependencies": "The source dependencies are Proposition 2.6, equations (2.9), (2.11), (3.1) and (3.4), and the physicists’ Hermite convention. The frozen formalization imports Mathlib.",
+    "domains": "The axis count, extra-node count, coefficient indices and Hermite orders lie in the natural numbers. Polynomial coefficients and the target equality lie in the rationals.",
+    "nonvacuity": "The counted subtype is finite since a node of total degree d forces extras at each degree from two through d. Equation (2.11) produces each row and all natural evaluations determine it.",
+    "preparer": "site-publication-e87efcb245e36e5fb6e51e3810dbdf71f4e7cc02",
+    "reviewer": "site-review-5Yx0TknlXeJhcZg72Hjpyv-qLbQNv12eeA3qxkYTH7Q",
+    "source_sha256": "014ec774bbceee75e3af77f0dac5947831cf4b8e20e9f2303a5a3b09c0030c50",
+    "target_digest": "4e56aa9a9f003da7c2e78dd5f110bed4ff8e7f3990fc0377af3e0983ffa0c799"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Suresh Govindarajan"
+    ],
+    "locator": "§3.1, Conjecture 3.3 (Meeussen) and equation (3.4), printed p. 17 (PDF p. 18).",
+    "path": "README.md",
+    "prior_credit": "Govindarajan’s March 2012 preprint attributes Conjecture 3.3 to Wouter Meeussen. The cited TrureTuring Lean result proves the identity at every natural index for the normalized polynomial rows of the labelled Ferrers diagram count.",
+    "revision": "e87efcb245e36e5fb6e51e3810dbdf71f4e7cc02",
+    "sha256": "014ec774bbceee75e3af77f0dac5947831cf4b8e20e9f2303a5a3b09c0030c50"
+  },
+  "source_digest": "014ec774bbceee75e3af77f0dac5947831cf4b8e20e9f2303a5a3b09c0030c50",
+  "sources": {
+    "README.md": {
+      "sha256": "014ec774bbceee75e3af77f0dac5947831cf4b8e20e9f2303a5a3b09c0030c50"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Extra nodes of a labelled Ferrers diagram after deleting the origin and unit vectors.\nA multiset records how many times each labelled coordinate occurs in the node. -/\nnoncomputable def MeeussenHermiteColumn.idealCount (r m : ℕ) : ℕ :=\n  Nat.card {D : Finset (Multiset (Fin r)) //\n    D.card = m ∧\n      ∀ x ∈ D, 2 ≤ x.card ∧ ∀ y ≤ x, 2 ≤ y.card → y ∈ D}\n\n/-- Equation (3.1), extended by zero beyond the row. -/\nnoncomputable def MeeussenHermiteColumn.alpha\n    (rows : ℕ → Polynomial ℚ) (m z : ℕ) : ℚ :=\n  if z ≤ 2 * m then (rows m).coeff (2 * m - z) else 0\n\n/-- The first column of the inverse transform in equation (3.4). -/\nnoncomputable def MeeussenHermiteColumn.beta (rows : ℕ → Polynomial ℚ) (n : ℕ) : ℚ :=\n  ∑ m ∈ Finset.range (n + 1),\n    (-1 : ℚ) ^ (m + n) * (n.choose m : ℚ) * MeeussenHermiteColumn.alpha rows m n\n\n/-- The physicists' Hermite polynomials in the finite coefficient convention. -/\nnoncomputable def MeeussenHermiteColumn.hermite (n : ℕ) : Polynomial ℚ :=\n  ∑ k ∈ Finset.range (n / 2 + 1), Polynomial.monomial (n - 2 * k)\n    ((-1 : ℚ) ^ k * n.factorial * 2 ^ (n - 2 * k) /\n      (k.factorial * (n - 2 * k).factorial))\n\n/-- Meeussen's Conjecture 3.3, using the polynomial rows determined by (3.1). -/\ndef wishpool_target_prop : Prop :=\n  ∃ rows : ℕ → Polynomial ℚ,\n    (∀ m r : ℕ, (rows m).eval (r : ℚ) =\n      2 ^ m * (m.factorial : ℚ) * (MeeussenHermiteColumn.idealCount r m : ℚ)) ∧\n    (∀ m : ℕ, (rows m).natDegree ≤ 2 * m) ∧\n    ∀ n : ℕ, MeeussenHermiteColumn.beta rows n =\n      (MeeussenHermiteColumn.hermite n).eval (1 / 2)\n",
+    "state": "preparing",
+    "target_digest": "4e56aa9a9f003da7c2e78dd5f110bed4ff8e7f3990fc0377af3e0983ffa0c799"
+  },
+  "target_id": "proposition"
+}

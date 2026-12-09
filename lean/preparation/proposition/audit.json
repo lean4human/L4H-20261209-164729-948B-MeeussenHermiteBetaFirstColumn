@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For m equal to zero the empty set of extras represents the standard diagram at each r. For r equal to zero the origin-only diagram exists and there are no eligible extras.",
+      "clause": "count",
+      "conclusion": "Deleting the fixed nodes and adjoining them again are inverse operations between the subtype counted by Nat.card and the strict labelled Ferrers diagrams of Proposition 2.6.",
+      "definitions": "A multiset of Fin r records the natural coordinate at each labelled axis. Submultiset inclusion is coordinatewise comparison. Remove the zero multiset and all singletons to obtain the extra nodes.",
+      "dependencies": "Definition 2.2 fixes strictness and equation (2.9) specifies the origin and the unit axes. Proposition 2.6 counts labelled diagrams using the multiplicity of distinct axis permutations.",
+      "hypotheses": "The fixed origin and all r unit vectors are restored to every extra set. Members of the extra set have cardinality at least two and include every submultiset of cardinality at least two.",
+      "nonvacuity": "Every extra node of total degree d forces a chain of d−1 distinct extra nodes of degrees two through d. Hence d is at most m+1 and finitely many multisets on Fin r are eligible.",
+      "quantifiers": "Both r and m vary over all natural numbers. The subtype counts every finite set of exactly m extra nodes on the r labelled axes.",
+      "scope_and_credit": "This is Govindarajan’s labelled strict Ferrers count with all decomposable diagrams included. A permutation of axes contributes separately when it changes the diagram.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When m equals zero, the count is one at every r and the row is the constant polynomial one. At r equal to zero the value is zero for every positive m.",
+      "clause": "rows",
+      "conclusion": "The bound permits a coefficient expansion from exponent 2m down to zero. The top-support count in §2.5 gives leading coefficient one, so the forced row has the source’s exact degree 2m.",
+      "definitions": "Multiply the labelled count by the even double factorial (2m)!!, equal to 2^m times m factorial. Equation (2.11) writes the count in the binomial-polynomial basis over the rationals.",
+      "dependencies": "The count in Proposition 2.6 and the reduced-dimension expansion (2.11) give the row independently of the conjectures. Equation (3.1) specifies the normalizing factor and indexing.",
+      "hypotheses": "The family satisfies both the normalized evaluation identity and the degree bound. The count input uses all natural r, and its natural value is cast into the rationals.",
+      "nonvacuity": "The finite binomial expansion (2.11) gives a rational polynomial for every m. All natural evaluation points are distinct in the rationals and determine that polynomial uniquely.",
+      "quantifiers": "A single family provides one rational polynomial for each natural m. Its evaluation condition holds for every natural r, and its degree condition holds for every natural m.",
+      "scope_and_credit": "The normalized row is Govindarajan’s polynomial underlying equation (3.1). Integrality of its monomial coefficients is the separate Conjecture 3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At z equal to zero the coefficient is the leading coefficient at exponent 2m. At z equal to 2m it is the constant coefficient. For m equal to zero, only index z equal to zero survives.",
+      "clause": "alpha",
+      "conclusion": "The resulting rational alpha coefficient agrees with the coefficient of r^(2m−z) in (3.1) and with the paper’s zero extension for indices beyond 2m.",
+      "definitions": "For z at most 2m, read the coefficient of the power 2m−z in the mth row. For z strictly larger than 2m, return zero as prescribed below (3.1).",
+      "dependencies": "Equation (3.1) fixes the reverse exponent, and the sentence immediately after (3.1) fixes the zero extension. The target represents these with Polynomial.coeff and the conditional.",
+      "hypotheses": "The coefficient is taken from the uniquely determined normalized rational row. The guard ensures that natural subtraction represents the source exponent for precisely the in-row indices.",
+      "nonvacuity": "Each row polynomial supplied by (2.11) has coefficients at every natural exponent. The zero branch makes the total coefficient function available for every index used in (3.4).",
+      "quantifiers": "Both the row label m and the reverse coefficient label z are arbitrary natural numbers. The conditional covers every z in the row and beyond its end.",
+      "scope_and_credit": "This clause covers Govindarajan’s rational coefficients and their row convention. It supplies the input to Meeussen’s conjecture and leaves the separate integrality assertion to Conjecture 3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to zero the sum has a single term with m equal to zero and gives alpha_(0,0) equal to one. Terms with n greater than 2m contribute zero by the alpha convention.",
+      "clause": "beta",
+      "conclusion": "The frozen beta definition is the first-column value β_(n,0) of (3.4), with the signed inverse direction and the original row order preserved.",
+      "definitions": "Set z equal to n and y equal to zero in (3.4). This gives the sign exponent m+n, the binomial coefficient n choose m, and the input alpha at indices m,n.",
+      "dependencies": "Equation (3.4) is the formula used for the target column. The normalized row and the coefficient convention of (3.1) provide all the quantities needed in its finite sum.",
+      "hypotheses": "The input to the inverse transform is the rational alpha coefficient with its stated zero extension. The inverse formula fixes the column without assuming the decomposition conjecture.",
+      "nonvacuity": "Every summand is defined over the rationals and the range has n+1 terms for each n. The base value supplies a concrete first entry of the inverse transform.",
+      "quantifiers": "For each natural n, the finite inverse transform sums over all natural m from zero through n inclusive. These bounds are Finset.range (n + 1).",
+      "scope_and_credit": "Govindarajan records the inverse in (3.4). Meeussen’s Conjecture 3.3 determines column zero, while Conjecture 3.2 concerns the full triangular decomposition and its boundary.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Orders zero and one give the polynomials one and 2x. At the endpoint for even n the last summand is constant, while for odd n its exponent is one.",
+      "clause": "hermite",
+      "conclusion": "The finite polynomial is the physicists’ Hermite normalization in DLMF 18.5.13. Evaluating the frozen polynomial at the rational point one half yields exactly the source argument.",
+      "definitions": "The monomial exponent is n−2k. Its coefficient is the signed factorial quotient times 2^(n−2k), which places the factor of two inside (2x)^(n−2k) on evaluation.",
+      "dependencies": "The archive fixes the physicists’ recurrence and identifies DLMF 18.5.13 for the coefficient convention. Table 6 confirms the normalization through its entries at rows zero, one and higher.",
+      "hypotheses": "The index bound ensures 2k ≤ n and makes the exponent and factorial argument valid natural numbers. Both factorials in the denominator are positive.",
+      "nonvacuity": "Every order has at least the k equal to zero term and its factorial denominators are nonzero. The resulting evaluations at one half agree with the first twelve Table 6 entries.",
+      "quantifiers": "The polynomial is defined for every natural order n with one monomial per natural k in the closed range from zero to floor(n/2). It can be evaluated at any rational argument.",
+      "scope_and_credit": "Govindarajan names the Hermite polynomials in Meeussen’s conjecture. The finite coefficient presentation records the classical normalization and serves to interpret the right-hand side.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to zero the transform uses alpha_(0,0), which is one, and the Hermite constant is one. The statement also includes every positive natural order.",
+      "clause": "identity",
+      "conclusion": "The proposition asserts β_(n,0) = H_n(1/2) in the proof direction, for the rows encoded by (3.1). Uniqueness of the rows identifies this conclusion with the source conjecture.",
+      "definitions": "The first beta column is computed by the literal signed sum from (3.4). Its comparison sequence is the physicists’ Hermite polynomial of the same order evaluated at one half.",
+      "dependencies": "The source assertion uses the labelled count, the normalization (3.1), its inverse-transform specialization from (3.4), and the physicists’ Hermite convention.",
+      "hypotheses": "The conjunction requires the normalized count evaluations and the row degree bound as part of the witness. It adds no assumptions of integrality or of other beta-column identities.",
+      "nonvacuity": "Equation (2.11) gives the row family independently of the first-column assertion. Infinite natural evaluation points force the row family, preventing arbitrary coefficient choices.",
+      "quantifiers": "The frozen conclusion holds for every natural n, including zero. Its single existential witness is the row family determined by all of the natural-number count evaluations.",
+      "scope_and_credit": "The March 2012 preprint by Suresh Govindarajan attributes Conjecture 3.3 to Meeussen. TrureTuring’s pinned result is subsequent Lean evidence for the all-index identity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "da36afe30a4ad81d86f4d901bed08b86bb296bdbec1ef11ab10d939fcfd64e86",
+  "repository": "lean4human/L4H-20261209-164729-948B-MeeussenHermiteBetaFirstColumn",
+  "reviewer_operation": "site-review-5Yx0TknlXeJhcZg72Hjpyv-qLbQNv12eeA3qxkYTH7Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the labelled count, the normalized rational row family, reverse coefficient indexing with zero extension, the signed inverse sum at column zero, the physicists’ Hermite convention and the universal equality in Conjecture 3.3. Proposition 2.6 identifies the count and (2.11) gives a rational polynomial. The scaled top-support term has coefficient one, so its evaluations force the source’s exact-degree row even though the Lean witness uses a degree bound. Thus the existential row family encodes the paper’s uniquely specified rows and the equality covers every natural order, including zero.",
+  "source_digest": "014ec774bbceee75e3af77f0dac5947831cf4b8e20e9f2303a5a3b09c0030c50",
+  "target_id": "proposition"
+}
