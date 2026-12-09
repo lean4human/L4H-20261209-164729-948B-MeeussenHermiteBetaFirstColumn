@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-164729-948B-MeeussenHermiteBetaFirstColumn",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove Meeussen's conjecture that for every natural number $n$, including $0$, the first column of the beta triangle satisfies\n$$\n\\beta_{n,0}=H_n\\!\\left(\\frac{1}{2}\\right)\n$$\nHere $H_n$ is the physicists' Hermite polynomial.",
+          "title": "Meeussen's Conjecture 3.3 on Hermite values in the first beta column",
+          "value": "The identity determines an entire column of the inverse binomial transform of the Ferrers diagram counts from the evaluations of a classical polynomial sequence."
+        },
+        "zh": {
+          "statement": "证明 Meeussen 的猜想。对每个自然数 $n$，包括 $0$，贝塔三角形的第一列满足\n$$\n\\beta_{n,0}=H_n\\!\\left(\\frac{1}{2}\\right)\n$$\n这里 $H_n$ 是物理学家规范下的 Hermite 多项式。",
+          "title": "Meeussen 猜想 3.3：贝塔三角形第一列的 Hermite 值",
+          "value": "该恒等式用一列经典多项式的取值确定 Ferrers 图计数经逆二项变换所得的整列系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Suresh Govindarajan"
+        ],
+        "locator": "§3.1, Conjecture 3.3 (Meeussen) and equation (3.4), printed p. 17 (PDF p. 18).",
+        "path": "README.md",
+        "prior_credit": "Govindarajan’s March 2012 preprint attributes Conjecture 3.3 to Wouter Meeussen. The cited TrureTuring Lean result proves the identity at every natural index for the normalized polynomial rows of the labelled Ferrers diagram count.",
+        "revision": "e87efcb245e36e5fb6e51e3810dbdf71f4e7cc02",
+        "sha256": "014ec774bbceee75e3af77f0dac5947831cf4b8e20e9f2303a5a3b09c0030c50"
+      },
+      "state": "preparing",
+      "target_digest": "4e56aa9a9f003da7c2e78dd5f110bed4ff8e7f3990fc0377af3e0983ffa0c799"
+    }
+  }
 }
