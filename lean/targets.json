@@ -24,6 +24,30 @@
           "value": "该恒等式用一列经典多项式的取值确定 Ferrers 图计数经逆二项变换所得的整列系数。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero extra nodes give the standard diagram and the constant row one. Zero axes admit no positive number of extras. The zero beta index gives one, and the alpha definition extends each row beyond index 2m.",
+        "correspondence": {
+          "conclusion": "For every natural n, the rational first-column beta coefficient equals the corresponding physicists’ Hermite polynomial at the rational number one half.",
+          "correspondence": "Adding the fixed nodes recovers the coordinatewise lower ideal counted in the paper. Infinite natural evaluation points determine the row uniquely. Equations (3.1) and (3.4) then give the matching coefficients.",
+          "definitions": "The Lean count removes the fixed origin and labelled unit vectors. The polynomial witness, coefficient reversal, inverse sum and finite Hermite convention match the frozen definitions.",
+          "hypotheses": "Proposition 2.6 and equations (2.9) and (2.11) determine the count and its normalized rows. The target includes their evaluations at all natural axis counts and the row degree bound.",
+          "reviewer": "site-review-5Yx0TknlXeJhcZg72Hjpyv-qLbQNv12eeA3qxkYTH7Q",
+          "scope": "This source review covers Conjecture 3.3 at all natural indices. Govindarajan’s separate alpha integrality conjecture and full beta decomposition are recorded at their own source locations.",
+          "source_statement": "The frozen README states Meeussen’s Conjecture 3.3 from §3.1 of arXiv:1203.4419v1, printed page 17, for the full first beta column."
+        },
+        "dependencies": "The source dependencies are Proposition 2.6, equations (2.9), (2.11), (3.1) and (3.4), and the physicists’ Hermite convention. The frozen formalization imports Mathlib.",
+        "domains": "The axis count, extra-node count, coefficient indices and Hermite orders lie in the natural numbers. Polynomial coefficients and the target equality lie in the rationals.",
+        "evidence": {
+          "audit_sha256": "e6982c603de1da1f45c4e746de37c22b9201a60d6849ec41dc6b71ad302530c9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "da36afe30a4ad81d86f4d901bed08b86bb296bdbec1ef11ab10d939fcfd64e86"
+        },
+        "nonvacuity": "The counted subtype is finite since a node of total degree d forces extras at each degree from two through d. Equation (2.11) produces each row and all natural evaluations determine it.",
+        "preparer": "site-publication-e87efcb245e36e5fb6e51e3810dbdf71f4e7cc02",
+        "reviewer": "site-review-5Yx0TknlXeJhcZg72Hjpyv-qLbQNv12eeA3qxkYTH7Q",
+        "source_sha256": "014ec774bbceee75e3af77f0dac5947831cf4b8e20e9f2303a5a3b09c0030c50",
+        "target_digest": "4e56aa9a9f003da7c2e78dd5f110bed4ff8e7f3990fc0377af3e0983ffa0c799"
+      },
       "source": {
         "authors": [
           "Suresh Govindarajan"
@@ -34,7 +58,7 @@
         "revision": "e87efcb245e36e5fb6e51e3810dbdf71f4e7cc02",
         "sha256": "014ec774bbceee75e3af77f0dac5947831cf4b8e20e9f2303a5a3b09c0030c50"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4e56aa9a9f003da7c2e78dd5f110bed4ff8e7f3990fc0377af3e0983ffa0c799"
     }
   }
